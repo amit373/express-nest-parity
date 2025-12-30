@@ -1,0 +1,75 @@
+syntax = "proto3";
+
+package student;
+
+service StudentService {
+  rpc GetStudents (GetStudentsRequest) returns (GetStudentsResponse);
+  rpc GetStudent (GetStudentRequest) returns (GetStudentResponse);
+  rpc CreateStudent (CreateStudentRequest) returns (CreateStudentResponse);
+  rpc UpdateStudent (UpdateStudentRequest) returns (UpdateStudentResponse);
+  rpc DeleteStudent (DeleteStudentRequest) returns (DeleteStudentResponse);
+}
+
+message GetStudentsRequest {}
+
+message Student {
+  string id = 1;
+  string student_id = 2;
+  string first_name = 3;
+  string last_name = 4;
+  string email = 5;
+  string phone = 6;
+  string date_of_birth = 7;
+  repeated string interests = 8;
+  string created_at = 9;
+  string updated_at = 10;
+}
+
+message GetStudentsResponse {
+  repeated Student students = 1;
+}
+
+message GetStudentRequest {
+  string id = 1;
+}
+
+message GetStudentResponse {
+  Student student = 1;
+}
+
+message CreateStudentRequest {
+  string student_id = 1;
+  string first_name = 2;
+  string last_name = 3;
+  string email = 4;
+  string phone = 5;
+  string date_of_birth = 6;
+  repeated string interests = 7;
+}
+
+message CreateStudentResponse {
+  Student student = 1;
+}
+
+message UpdateStudentRequest {
+  string id = 1;
+  string student_id = 2;
+  string first_name = 3;
+  string last_name = 4;
+  string email = 5;
+  string phone = 6;
+  string date_of_birth = 7;
+  repeated string interests = 8;
+}
+
+message UpdateStudentResponse {
+  Student student = 1;
+}
+
+message DeleteStudentRequest {
+  string id = 1;
+}
+
+message DeleteStudentResponse {
+  bool success = 1;
+}
